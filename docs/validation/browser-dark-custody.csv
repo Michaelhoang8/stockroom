@@ -1,0 +1,40 @@
+Operation,UTC,Type,Reference,Operator,Reason,SKU,Location,Bucket,Quantity change
+1,2026-11-29T18:08:06.727Z,LOCATION,FIX-0001,Fixture operator,Fictional warehouse demonstration,,,,
+2,2026-11-29T18:08:06.728Z,LOCATION,FIX-0002,Fixture operator,Fictional warehouse demonstration,,,,
+3,2026-11-29T18:08:06.729Z,RECEIPT,FIX-0003,Fixture operator,Fictional opening receipt,BX-041,MAIN,AVAILABLE,248
+4,2026-11-29T18:08:06.729Z,RECEIPT,FIX-0004,Fixture operator,Fictional opening receipt,CR-018,MAIN,AVAILABLE,84
+5,2026-11-29T18:08:06.730Z,RECEIPT,FIX-0005,Fixture operator,Fictional opening receipt,LB-210,MAIN,AVAILABLE,326
+6,2026-11-29T18:08:06.731Z,RECEIPT,FIX-0006,Fixture operator,Fictional opening receipt,ML-065,MAIN,AVAILABLE,640
+7,2026-11-29T18:08:06.731Z,RECEIPT,FIX-0007,Fixture operator,Fictional opening receipt,PL-024,MAIN,AVAILABLE,22
+8,2026-11-29T18:08:06.732Z,RECEIPT,FIX-0008,Fixture operator,Fictional opening receipt,TP-050,MAIN,AVAILABLE,18
+9,2026-11-29T18:08:06.733Z,RECEIPT,FIX-0009,Fixture operator,Fictional opening receipt,WR-300,MAIN,AVAILABLE,96
+10,2026-11-29T18:08:06.733Z,RECEIPT,FIX-0010,Fixture operator,Fictional opening receipt,BN-012,MAIN,AVAILABLE,120
+11,2026-11-29T18:08:06.734Z,RESERVE,TR-2601,Fixture operator,Fictional warehouse demonstration,BX-041,MAIN,AVAILABLE,-48
+11,2026-11-29T18:08:06.734Z,RESERVE,TR-2601,Fixture operator,Fictional warehouse demonstration,BX-041,MAIN,RESERVED,48
+12,2026-11-29T18:08:06.734Z,DISPATCH,DSP-2601,Fixture operator,Fictional warehouse demonstration,BX-041,MAIN,RESERVED,-48
+12,2026-11-29T18:08:06.734Z,DISPATCH,DSP-2601,Fixture operator,Fictional warehouse demonstration,BX-041,MAIN,TRANSIT,48
+13,2026-11-29T18:08:06.735Z,RECEIVE,RCV-2601,Fixture operator,Partial fixture delivery; four crushed boxes isolated,BX-041,EAST,AVAILABLE,32
+13,2026-11-29T18:08:06.735Z,RECEIVE,RCV-2601,Fixture operator,Partial fixture delivery; four crushed boxes isolated,BX-041,EAST,QUARANTINE,4
+13,2026-11-29T18:08:06.735Z,RECEIVE,RCV-2601,Fixture operator,Partial fixture delivery; four crushed boxes isolated,BX-041,MAIN,TRANSIT,-36
+14,2026-11-29T18:08:06.735Z,RESERVE,TR-2602,Fixture operator,Fictional warehouse demonstration,LB-210,MAIN,AVAILABLE,-60
+14,2026-11-29T18:08:06.735Z,RESERVE,TR-2602,Fixture operator,Fictional warehouse demonstration,LB-210,MAIN,RESERVED,60
+15,2026-11-29T18:08:06.736Z,RESERVE,TR-2603,Fixture operator,Fictional warehouse demonstration,CR-018,MAIN,AVAILABLE,-24
+15,2026-11-29T18:08:06.736Z,RESERVE,TR-2603,Fixture operator,Fictional warehouse demonstration,CR-018,MAIN,RESERVED,24
+16,2026-11-29T18:08:06.736Z,DISPATCH,DSP-2603,Fixture operator,Fictional warehouse demonstration,CR-018,MAIN,RESERVED,-24
+16,2026-11-29T18:08:06.736Z,DISPATCH,DSP-2603,Fixture operator,Fictional warehouse demonstration,CR-018,MAIN,TRANSIT,24
+17,2026-11-29T18:08:06.736Z,RESERVE,TR-2604,Fixture operator,Fictional warehouse demonstration,ML-065,MAIN,AVAILABLE,-90
+17,2026-11-29T18:08:06.736Z,RESERVE,TR-2604,Fixture operator,Fictional warehouse demonstration,ML-065,MAIN,RESERVED,90
+18,2026-11-29T18:08:06.737Z,DISPATCH,DSP-2604,Fixture operator,Fictional warehouse demonstration,ML-065,MAIN,RESERVED,-90
+18,2026-11-29T18:08:06.737Z,DISPATCH,DSP-2604,Fixture operator,Fictional warehouse demonstration,ML-065,MAIN,TRANSIT,90
+19,2026-11-29T18:08:06.737Z,RECEIVE,RCV-2604,Fixture operator,Fictional warehouse demonstration,ML-065,NORTH,AVAILABLE,88
+19,2026-11-29T18:08:06.737Z,RECEIVE,RCV-2604,Fixture operator,Fictional warehouse demonstration,ML-065,MAIN,TRANSIT,-88
+20,2026-11-29T18:08:06.738Z,SHORTFALL,VAR-2604,Fixture operator,Two fixture mailers confirmed missing after carrier check,ML-065,MAIN,TRANSIT,-2
+21,2026-11-29T18:08:06.738Z,ISSUE,FIX-0021,Fixture operator,Fictional packing line issue,WR-300,MAIN,AVAILABLE,-14
+22,2026-11-29T18:08:06.739Z,COUNT,FIX-0022,Fixture operator,Fictional available-bin recount,PL-024,MAIN,AVAILABLE,-1
+23,2026-11-29T18:13:14.735Z,RECEIVE,TR-2601-RECEIVE-3,Local operator,"Demo receiving check: eight units accepted, two damaged, two still outstanding.",BX-041,EAST,AVAILABLE,8
+23,2026-11-29T18:13:14.735Z,RECEIVE,TR-2601-RECEIVE-3,Local operator,"Demo receiving check: eight units accepted, two damaged, two still outstanding.",BX-041,EAST,QUARANTINE,2
+23,2026-11-29T18:13:14.735Z,RECEIVE,TR-2601-RECEIVE-3,Local operator,"Demo receiving check: eight units accepted, two damaged, two still outstanding.",BX-041,MAIN,TRANSIT,-10
+24,2026-11-29T18:13:32.940Z,QUARANTINE,QUA-AA656B53,Local operator,Demo inspection: two quarantined boxes are usable and released to the available bin.,BX-041,EAST,QUARANTINE,-2
+24,2026-11-29T18:13:32.940Z,QUARANTINE,QUA-AA656B53,Local operator,Demo inspection: two quarantined boxes are usable and released to the available bin.,BX-041,EAST,AVAILABLE,2
+25,2026-11-29T18:15:28.064Z,RECEIPT,qa-conflict-e29609d5-0f8d-431e-a143-02dc8b94a294,Fixture operator,Fictional concurrent receipt for stale-count UI validation,BX-041,EAST,AVAILABLE,1
+26,2026-11-29T20:41:57.146Z,RECEIPT,REC-DARK-REVIEW-1,Local operator,Fictional concurrent receipt for dark-theme stale-count review,BX-041,EAST,AVAILABLE,1

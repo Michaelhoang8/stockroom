@@ -1,0 +1,56 @@
+{
+  "scope": "Generated local fixtures; real SQLite writers and process termination. No power-loss test.",
+  "python": "3.13.17",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "sqlite": "3.50.4",
+  "process_kill": [
+    {
+      "stage": "before_commit",
+      "marker": {
+        "stage": "before_commit",
+        "pid": 18392
+      },
+      "exit_code": 1,
+      "visible_before_kill": 0,
+      "request_receipts_before_kill": 0,
+      "retry_replayed": false,
+      "balance_after_retry": 17
+    },
+    {
+      "stage": "after_commit",
+      "marker": {
+        "stage": "after_commit",
+        "pid": 7172
+      },
+      "exit_code": 1,
+      "visible_before_kill": 34,
+      "request_receipts_before_kill": 1,
+      "retry_replayed": true,
+      "balance_after_retry": 34
+    }
+  ],
+  "concurrency": {
+    "writers": 12,
+    "new_effects": 1,
+    "replays": 11
+  },
+  "independent_oracle": {
+    "passed": true,
+    "csv_rows": 15,
+    "positions": 5,
+    "internal_operations_conserve_units": true,
+    "csv_sha256": "21b7b16277be2e5f345acb6a0c594d1f53b03e13c1fbae618c242b123c1a74d1"
+  },
+  "sqlite_integrity": "ok",
+  "oracle_mutation_rejected": true,
+  "final_global_units": 32,
+  "source_hash_format": "SHA-256 of source bytes with CRLF normalized to LF",
+  "source_sha256": {
+    "portfolio/warehouse.py": "2e5d654a8897d3ffa96b46f86a8e34e098b94b0b9eea1edc40d35ef3d4527ce1",
+    "portfolio/db.py": "0faf118b9460ae38a0a420e4d5270190163e44eb5dc4a627fbc6fd677d9f5518",
+    "portfolio/services.py": "f21030dad68682b15e7e747086f8206c20c480c31f56d2fd29753e76497bf1a5",
+    "portfolio/server.py": "cbfac51860377aad229c0c3e4126b20dac97d8e9fa458ffcb907b69e02853add",
+    "scripts/validate_warehouse.py": "be329b4356a24f610552abe54c8c4496d03bf0055e411a4c2e1e5437970f81cb"
+  },
+  "passed": true
+}

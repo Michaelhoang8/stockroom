@@ -1,0 +1,93 @@
+test_replenishment_csv_preserves_assumptions_and_escapes_product_names (test_capabilities.PersistentCapabilities.test_replenishment_csv_preserves_assumptions_and_escapes_product_names) ... ok
+test_replenishment_empty_workspace_exports_a_header (test_capabilities.PersistentCapabilities.test_replenishment_empty_workspace_exports_a_header) ... ok
+test_replenishment_excludes_old_and_future_demand (test_capabilities.PersistentCapabilities.test_replenishment_excludes_old_and_future_demand) ... ok
+test_replenishment_uses_withdrawals_and_preserves_ledger (test_capabilities.PersistentCapabilities.test_replenishment_uses_withdrawals_and_preserves_ledger) ... ok
+test_replenishment_zero_demand_has_undefined_coverage (test_capabilities.PersistentCapabilities.test_replenishment_zero_demand_has_undefined_coverage) ... ok
+test_continuous_progress_cannot_extend_the_absolute_deadline (test_json_input.BodyDeadlineTests.test_continuous_progress_cannot_extend_the_absolute_deadline) ... ok
+test_partial_reads_are_assembled_without_consuming_the_next_message (test_json_input.BodyDeadlineTests.test_partial_reads_are_assembled_without_consuming_the_next_message) ... ok
+test_socket_timeout_is_restored_after_success_and_eof (test_json_input.BodyDeadlineTests.test_socket_timeout_is_restored_after_success_and_eof) ... ok
+test_invalid_utf8_does_not_reflect_submitted_content (test_json_input.UnicodeJSONTests.test_invalid_utf8_does_not_reflect_submitted_content) ... ok
+test_unpaired_surrogates_are_rejected_in_keys_values_and_nested_arrays (test_json_input.UnicodeJSONTests.test_unpaired_surrogates_are_rejected_in_keys_values_and_nested_arrays) ... ok
+test_valid_surrogate_pairs_and_unicode_round_trip (test_json_input.UnicodeJSONTests.test_valid_surrogate_pairs_and_unicode_round_trip) ... ok
+test_concurrent_duplicate_receipts_write_once (test_portfolio.DomainTests.test_concurrent_duplicate_receipts_write_once) ... ok
+test_concurrent_product_edit_has_one_winner (test_portfolio.DomainTests.test_concurrent_product_edit_has_one_winner) ... ok
+test_concurrent_withdrawals_cannot_oversell (test_portfolio.DomainTests.test_concurrent_withdrawals_cannot_oversell) ... ok
+test_empty_ledger_export_still_contains_headers (test_portfolio.DomainTests.test_empty_ledger_export_still_contains_headers) ... ok
+test_full_ledger_export_exceeds_preview_and_escapes_spreadsheet_text (test_portfolio.DomainTests.test_full_ledger_export_exceeds_preview_and_escapes_spreadsheet_text) ... ok
+test_product_edit_validation_and_stale_versions_preserve_saved_values (test_portfolio.DomainTests.test_product_edit_validation_and_stale_versions_preserve_saved_values) ... ok
+test_product_metadata_edit_is_versioned_without_changing_stock (test_portfolio.DomainTests.test_product_metadata_edit_is_versioned_without_changing_stock) ... ok
+test_rejected_movement_does_not_reserve_request_key (test_portfolio.DomainTests.test_rejected_movement_does_not_reserve_request_key) ... ok
+test_snapshot_is_consistent_during_concurrent_movement (test_portfolio.DomainTests.test_snapshot_is_consistent_during_concurrent_movement) ... ok
+test_snapshot_preserves_callers_uncommitted_transaction (test_portfolio.DomainTests.test_snapshot_preserves_callers_uncommitted_transaction) ... ok
+test_stock_rejects_overdraw_without_writing_ledger (test_portfolio.DomainTests.test_stock_rejects_overdraw_without_writing_ledger) ... ok
+test_stock_retry_replays_original_result_after_other_movements (test_portfolio.DomainTests.test_stock_retry_replays_original_result_after_other_movements) ... ok
+test_home_assets_schema_and_absent_collections (test_standalone.StandaloneTests.test_home_assets_schema_and_absent_collections) ... 127.0.0.1 - - [29/Nov/2026 14:18:56] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "GET /rest_transport.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "GET /fonts/body.ttf HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "GET /fonts/mono.ttf HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "GET /data HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "GET /ml HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "GET /security HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "GET /devops HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/products HTTP/1.1" 201 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/data/profile HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/data/clean HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/data/sales HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/ml/train HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/ml/search HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/ml/evaluate HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/security/logs HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/security/headers HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/security/secrets HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/devops/manifest HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/devops/pipeline HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/devops/reliability HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/tickets HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/experiments HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/v1/notes HTTP/1.1" 404 -
+ok
+test_actual_http_contract_conflict_retry_export_and_security (test_warehouse.HttpCase.test_actual_http_contract_conflict_retry_export_and_security) ... 127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/warehouse/reserve HTTP/1.1" 201 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/warehouse/reserve HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/warehouse/reserve HTTP/1.1" 409 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/warehouse/transfers/1/dispatch HTTP/1.1" 409 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/warehouse/receipt HTTP/1.1" 400 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/warehouse/receipt HTTP/1.1" 403 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/warehouse/receipt HTTP/1.1" 400 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "GET /api/warehouse/audit HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "GET /api/warehouse/journal.csv HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "GET /api/warehouse/state HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "GET /api/warehouse/transfer?reference=REF-3 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "GET /api/warehouse/transfer?reference=missing HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "GET /api/warehouse/transfer?reference=a&reference=b HTTP/1.1" 400 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/warehouse/receipt HTTP/1.1" 409 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/warehouse/quarantine HTTP/1.1" 400 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/warehouse/quarantine HTTP/1.1" 400 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/warehouse/quarantine HTTP/1.1" 400 -
+127.0.0.1 - - [29/Nov/2026 14:18:56] "POST /api/warehouse/quarantine HTTP/1.1" 400 -
+ok
+test_concurrent_old_schema_migration_posts_opening_balance_once (test_warehouse.MigrationCase.test_concurrent_old_schema_migration_posts_opening_balance_once) ... ok
+test_old_database_migrates_once_without_rewriting_history (test_warehouse.MigrationCase.test_old_database_migrates_once_without_rewriting_history) ... ok
+test_bad_numeric_and_extra_fields_do_not_change_ledger (test_warehouse.WarehouseCase.test_bad_numeric_and_extra_fields_do_not_change_ledger) ... ok
+test_cancel_releases_only_reservation_and_fences_dispatch (test_warehouse.WarehouseCase.test_cancel_releases_only_reservation_and_fences_dispatch) ... ok
+test_concurrent_duplicate_receipt_has_one_effect (test_warehouse.WarehouseCase.test_concurrent_duplicate_receipt_has_one_effect) ... ok
+test_concurrent_partial_receipts_use_version_fence (test_warehouse.WarehouseCase.test_concurrent_partial_receipts_use_version_fence) ... ok
+test_concurrent_reservations_cannot_double_allocate (test_warehouse.WarehouseCase.test_concurrent_reservations_cannot_double_allocate) ... ok
+test_count_requires_unchanged_available_bucket (test_warehouse.WarehouseCase.test_count_requires_unchanged_available_bucket) ... ok
+test_export_reconstructs_positions_and_escapes_operator_formula (test_warehouse.WarehouseCase.test_export_reconstructs_positions_and_escapes_operator_formula) ... ok
+test_full_receipt_and_replay_returns_original_version (test_warehouse.WarehouseCase.test_full_receipt_and_replay_returns_original_version) ... ok
+test_immutable_postings_and_audit_detects_cache_corruption (test_warehouse.WarehouseCase.test_immutable_postings_and_audit_detects_cache_corruption) ... ok
+test_legacy_issue_cannot_consume_reserved_stock (test_warehouse.WarehouseCase.test_legacy_issue_cannot_consume_reserved_stock) ... ok
+test_partial_damaged_delivery_shortfall_and_disposition (test_warehouse.WarehouseCase.test_partial_damaged_delivery_shortfall_and_disposition) ... ok
+test_quarantine_disposition_rejects_json_containers_without_writes (test_warehouse.WarehouseCase.test_quarantine_disposition_rejects_json_containers_without_writes) ... ok
+test_receipt_overage_rolls_back_operation_and_destination (test_warehouse.WarehouseCase.test_receipt_overage_rolls_back_operation_and_destination) ... ok
+test_rejected_request_is_not_consumed (test_warehouse.WarehouseCase.test_rejected_request_is_not_consumed) ... ok
+test_reopen_preserves_idempotency_receipts (test_warehouse.WarehouseCase.test_reopen_preserves_idempotency_receipts) ... ok
+test_replenishment_excludes_nonavailable_custody_and_losses (test_warehouse.WarehouseCase.test_replenishment_excludes_nonavailable_custody_and_losses) ... ok
+test_same_key_different_command_is_rejected (test_warehouse.WarehouseCase.test_same_key_different_command_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 2.046s
+
+OK

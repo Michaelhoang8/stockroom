@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "csv_sha256": "1e715b87930a4fda1415f6d5bf9a53a74de8dd8d322e80a75ed423e211a9086c",
+  "state_sha256": "b381ed69dd7d59675d62c94162d623765203a18168cc064dc25dc4ad699800d5",
+  "operations": 26,
+  "postings": 37,
+  "positions": 18,
+  "products_reconciled": 8,
+  "east_archive_available": 44,
+  "east_archive_quarantine": 4,
+  "transfer_outstanding": 2,
+  "method": "Standard-library CSV reduction compared with separately captured live position/global-product snapshots. No warehouse implementation imported; fictional fixtures only."
+}

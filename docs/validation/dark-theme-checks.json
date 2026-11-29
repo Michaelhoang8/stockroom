@@ -1,0 +1,70 @@
+{
+  "executed_utc": "2026-11-29T20:18:58.809486+00:00",
+  "passed": true,
+  "scope": "Dark theme and local Chivo/Chivo Mono fonts. Inventory, journal and transport algorithms unchanged. Existing fixture database retained. Actual browser capture is a separate root-agent task.",
+  "checks": [
+    {
+      "command": [
+        "C:\\Users\\monst\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "docs/validation/dark-python-tests.log",
+      "log_sha256": "6a9d2569b5abcb7f1d814d3fa9c104905d52b5cc415d111c15cde6e47bc43457"
+    },
+    {
+      "command": [
+        "node",
+        "--test"
+      ],
+      "exit_code": 0,
+      "log": "docs/validation/dark-node-tests.log",
+      "log_sha256": "67cec0e77b93be20accb392eac713a6fc3b502d332322d716a2575d9a44c1ee5"
+    },
+    {
+      "command": [
+        "C:\\Users\\monst\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "check_js.py"
+      ],
+      "exit_code": 0,
+      "log": "docs/validation/dark-javascript-syntax.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "C:\\Users\\monst\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/validate_warehouse.py"
+      ],
+      "exit_code": 0,
+      "log": "docs/validation/dark-warehouse-recovery.log",
+      "log_sha256": "05a1ea03a0e8300f65e407bbe3ced165b8908def072d0517f676f9f99be76c30"
+    }
+  ],
+  "local_font_http": [
+    {
+      "path": "/fonts/body.ttf",
+      "bytes": 160636,
+      "sha256": "801674cbeff749011a0186b2c932dc9158187a8ca4ca6598db2a1f5c7c4342d1"
+    },
+    {
+      "path": "/fonts/mono.ttf",
+      "bytes": 123880,
+      "sha256": "725256f30b7b1b25dd001a96ff8d4a23773197bb886cd847a97ff8eabc9c1d9d"
+    }
+  ],
+  "source_hash_policy": "UTF-8 text normalized to LF",
+  "source_sha256": {
+    "portfolio/static/index.html": "4ed71398672fb92aae5042288d1b49b3219075f749ceb122fe1abb6fa324ee9a",
+    "portfolio/static/style.css": "b1bbecaf2bfa45a7aac29635ca2e3477d36eaaf37bc70c1deb032bc2fad5e2b5",
+    "portfolio/static/warehouse.svg": "dace29557cdb655e40b19e7a0cbce7ba68b414925459e20f1e0eb949bb26ecdd",
+    "portfolio/static/app.js": "cbd180bef9625cbaafb28741e4785de63c8e1d31f07e932dd0139f32d48bf20e",
+    "portfolio/server.py": "cbfac51860377aad229c0c3e4126b20dac97d8e9fa458ffcb907b69e02853add",
+    "tests/test_standalone.py": "cc65593d627e84469d0585d20de81605594dc4d23fbf1e3f299e487abd2997ca"
+  },
+  "post_test_css_adjustment": "Mobile-only heading actions now wrap; Add location cannot shrink. Existing engine tests predate this CSS-only change; final CUA recapture verifies visible layout."
+}

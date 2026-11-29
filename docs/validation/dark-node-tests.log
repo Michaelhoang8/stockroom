@@ -1,0 +1,12 @@
+✔ REST transport returns the complete response including HTTP errors without retry (1.0326ms)
+✔ REST deadline remains active while the response body is stalled (0.9072ms)
+✔ REST cancellation aborts in flight and avoids starting pre-cancelled requests (1.1219ms)
+✔ REST recovery distinguishes read failures from uncertain writes (0.6086ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 70.8689

@@ -188,6 +188,8 @@ def handler_for(database, api_key=None):
                     "text/javascript; charset=utf-8",
                 ),
                 "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+                "/fonts/body.ttf": ("fonts/body.ttf", "font/ttf"),
+                "/fonts/mono.ttf": ("fonts/mono.ttf", "font/ttf"),
                 "/style.css": ("style.css", "text/css; charset=utf-8"),
                 "/warehouse.svg": ("warehouse.svg", "image/svg+xml"),
             }

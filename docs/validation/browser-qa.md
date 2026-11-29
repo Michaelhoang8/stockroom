@@ -16,6 +16,14 @@ Desktop captures: [inventory](../screenshots/inventory.jpg), [partial transfer](
 
 The full process-kill and concurrent-writer scenarios use separate temporary databases. See [warehouse-recovery.json](warehouse-recovery.json) for those results; they are not inferred from screenshots.
 
+## Final dark-theme review
+
+The six current JPEGs were recaptured after the Chivo/Chivo Mono dark revision. Inventory initially showed 25 operations. The partial transfer remained 40 good, 6 damaged and 2 outstanding; the quarantine view showed EAST available 43 and quarantine 4 before the new receipt. For the new conflict check, a count opened at 43 units/version 4; a separate browser receipt `REC-DARK-REVIEW-1` added one unit as operation 26, producing 44/version 5. Submitting the saved count rejected it and retained the entered values. The final journal now has **26 operations, 37 postings and 18 custody positions**. The earlier 36-posting observation above remains historical, not a caption for the current images.
+
+The actual [browser CSV](browser-dark-custody.csv) was reduced independently against separately captured position and global-product snapshots: all 18 balances and eight product totals match. [Independent result](browser-dark-oracle.json) · [Reproducer](../../scripts/verify_browser_dark.py). No stock command is executed by the verifier.
+
+Body Chivo and bundled fonts loaded; no error or warning logs were observed. Final mobile validation confirmed Add location is fully visible (approximately 86.9 px wide) on its own wrapped line.
+
 ## Mobile containment
 
 At a 390 × 844 viewport, the final document and body widths are 375 px (the remaining width is the vertical scrollbar). No whole-page horizontal overflow remains. The inventory table retains horizontal scrolling within its own wrapper. The fix positions that wrapper so the visually hidden action-column header remains inside its clipping boundary. [Mobile capture](../screenshots/mobile.jpg) · [Image hashes, dimensions and file timestamps](screenshots.json).

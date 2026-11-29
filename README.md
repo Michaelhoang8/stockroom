@@ -1,5 +1,7 @@
 # Stockroom
 
+The interface uses a dark charcoal and orange palette with locally bundled Chivo and Chivo Mono. [Font licences, sources and hashes](portfolio/static/fonts/sources.json).
+
 Multi-location inventory transfers with reservations, partial receiving, quarantine, cycle counts and an append-only custody journal.
 
 ![Inventory at the main warehouse, with available and reserved stock](docs/screenshots/inventory.jpg)

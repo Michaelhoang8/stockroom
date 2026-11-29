@@ -9,3 +9,7 @@ docs/validation/** text eol=lf
 *.jpg -text
 *.webm -text
 *.mp4 -text
+
+*.ttf -text
+portfolio/static/fonts/*OFL.txt -text -whitespace
+docs/validation/browser-dark-custody.csv -text -whitespace

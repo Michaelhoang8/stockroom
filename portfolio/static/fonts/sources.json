@@ -1,0 +1,46 @@
+{
+  "retrieved_utc": "2026-11-29T20:15:22.170340+00:00",
+  "source": "Google Fonts official repository; original files preserved. Locally served with no font CDN.",
+  "families": [
+    {
+      "family": "Chivo",
+      "licence": "SIL Open Font License 1.1",
+      "files": [
+        {
+          "path": "body.ttf",
+          "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/chivo/Chivo%5Bwght%5D.ttf",
+          "github_blob_sha": "ed0990edcf472d26cf6cf95d3574d7b5e85d0093",
+          "sha256": "801674cbeff749011a0186b2c932dc9158187a8ca4ca6598db2a1f5c7c4342d1",
+          "bytes": 160636
+        },
+        {
+          "path": "chivo-OFL.txt",
+          "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/chivo/OFL.txt",
+          "github_blob_sha": "4e5e18cc08ec70f44a65bcdc8bebbb466cdd8012",
+          "sha256": "c9b69fa18c372df2b187b49efc57b1ea643b86a938e5af32f6b5a7af1017c891",
+          "bytes": 4385
+        }
+      ]
+    },
+    {
+      "family": "Chivo Mono",
+      "licence": "SIL Open Font License 1.1",
+      "files": [
+        {
+          "path": "mono.ttf",
+          "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/chivomono/ChivoMono%5Bwght%5D.ttf",
+          "github_blob_sha": "4adcb2908841a8eb16a846bba8fac98e67d74d7e",
+          "sha256": "725256f30b7b1b25dd001a96ff8d4a23773197bb886cd847a97ff8eabc9c1d9d",
+          "bytes": 123880
+        },
+        {
+          "path": "chivomono-OFL.txt",
+          "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/chivomono/OFL.txt",
+          "github_blob_sha": "4e5e18cc08ec70f44a65bcdc8bebbb466cdd8012",
+          "sha256": "c9b69fa18c372df2b187b49efc57b1ea643b86a938e5af32f6b5a7af1017c891",
+          "bytes": 4385
+        }
+      ]
+    }
+  ]
+}

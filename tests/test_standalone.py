@@ -22,7 +22,7 @@ class StandaloneTests(unittest.TestCase):
     self.assertIn('<title>'+'Stockroom'+'</title>',html)
     self.assertNotIn('data-mode=',html)
     self.assertNotIn('data-page=',html)
-    for asset in re.findall(r'(?:src|href)="(/[^" ]+\.(?:js|css|json))"',html):
+    for asset in re.findall(r'(?:src|href)="(/[^" ]+\.(?:js|css|json))"',html) + ['/fonts/body.ttf', '/fonts/mono.ttf']:
      with self.subTest(asset=asset),urlopen(base+asset) as response:self.assertEqual(response.status,200)
     for route in ['/data','/ml','/security','/devops']:
      with self.subTest(route=route),self.assertRaises(HTTPError) as caught:urlopen(base+route)
