@@ -1,0 +1,54 @@
+{
+  "source": "Actual local Stockroom browser captures via computer-use tool; fictional demonstration data.",
+  "time_semantics": "file_written_utc is the captured file modification time, not an inferred interaction timestamp.",
+  "files": [
+    {
+      "path": "docs/screenshots/conflict.jpg",
+      "sha256": "e6071b034ed0a1e8db6b0c20780d5783495f30648d5ed1b107cbd3beee8486ec",
+      "bytes": 65000,
+      "width": 1265,
+      "height": 889,
+      "file_written_utc": "2026-11-29T18:15:43.155235+00:00"
+    },
+    {
+      "path": "docs/screenshots/inventory.jpg",
+      "sha256": "b0c8db8e26c63a407c6da3f802da3a7d38a3a24e419d9b1f388a3c99dd8baa19",
+      "bytes": 68838,
+      "width": 1265,
+      "height": 889,
+      "file_written_utc": "2026-11-29T18:12:56.514649+00:00"
+    },
+    {
+      "path": "docs/screenshots/journal.jpg",
+      "sha256": "8547065a5b502fb3470baa9ad46cf48ea0c6b4633641bbeaa487f7a906561484",
+      "bytes": 78358,
+      "width": 1265,
+      "height": 889,
+      "file_written_utc": "2026-11-29T18:16:06.883765+00:00"
+    },
+    {
+      "path": "docs/screenshots/mobile.jpg",
+      "sha256": "30cda79dfcbb869b7b4168b1057b02903ba5c5f374020e0649092a37e2749b39",
+      "bytes": 31121,
+      "width": 375,
+      "height": 812,
+      "file_written_utc": "2026-11-29T18:24:57.730428+00:00"
+    },
+    {
+      "path": "docs/screenshots/quarantine.jpg",
+      "sha256": "d0dc76db97cf460dbabf35dbe02f1337c71e067be79c2f0299ca002611783df9",
+      "bytes": 60765,
+      "width": 1265,
+      "height": 889,
+      "file_written_utc": "2026-11-29T18:13:32.916903+00:00"
+    },
+    {
+      "path": "docs/screenshots/transfer-partial.jpg",
+      "sha256": "27a30cb6d45c3c6e2e570945edb822c51877d8c8ad29785c1e64ce3c7cb770ff",
+      "bytes": 53450,
+      "width": 1265,
+      "height": 889,
+      "file_written_utc": "2026-11-29T18:13:19.407142+00:00"
+    }
+  ]
+}

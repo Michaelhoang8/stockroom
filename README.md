@@ -1,48 +1,77 @@
 # Stockroom
 
-Transactional inventory, retry-safe stock movements, and replenishment planning.
+Multi-location inventory transfers with reservations, partial receiving, quarantine, cycle counts and an append-only custody journal.
 
-![Stockroom preview](docs/app.png)
+![Inventory at the main warehouse, with available and reserved stock](docs/screenshots/inventory.jpg)
 
-## Run
+## Use it
 
-Requires Python 3.11+; no third-party runtime dependencies. Clone this repository and run from its root:
+Python 3.11+; no third-party runtime dependencies.
 
 ```sh
 python run.py
 ```
 
-Open http://127.0.0.1:8000/. Use `python run.py --port 8001` to run alongside another app.
-Create records using the forms. This app starts with an empty, independent database.
+Open [the local workspace](http://127.0.0.1:8000/). It starts empty. Create an item and another location, receive stock, then create and dispatch a transfer. At the destination, record good and damaged units separately. Partial deliveries leave the remaining units in transit. Resolve missing units only after the remaining delivery has been investigated.
 
-SQLite state lives in `data/stockroom.db` and is ignored by Git. `--database /path/to/app.db` selects another database. Uploaded analysis input is processed in memory. No other repository or shared service is required.
+For the **fictional demonstration** shown in the screenshots:
 
-## Interface
+```sh
+python scripts/seed_demo.py --database .runtime/demo.db
+python run.py --database .runtime/demo.db --port 8892
+```
 
-Inventory, movements, and replenishment each have a separate view. The inventory table emphasizes stock quantities and reorder status; selecting a product opens its version-checked editor. Product creation and stock movements use side panels that close after successful writes. Replenishment retains its demand-window calculation, export options, and invalidation when stock changes. Wide tables scroll within their view on mobile.
+The seed refuses to overwrite a database. Reuse that database to continue your work, or choose a different filename for a fresh demonstration. Databases are ignored by Git.
 
-## API example
+## In practice
 
-`examples/request.json` contains a fictional request body and its endpoint. Browser analysis requests use `Content-Type: application/json` and `X-Portfolio-Client: browser`; Notes requests use `X-API-Key`. All routes are local to this app.
+| Workflow             | Saved behavior                                                                                                                 |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Reserve and dispatch | Available → reserved → in transit, with an atomic posting pair at each step.                                                   |
+| Partial receiving    | Good stock becomes available at the destination; damaged stock enters quarantine. The rest stays in transit.                   |
+| Delivery exceptions  | Confirmed shortfalls remove remaining in-transit units with a recorded reason. Quarantine can be released or discarded.        |
+| Cycle count          | Reconcile the available bin against an observed count. A changed bin version rejects an outdated count.                        |
+| Request recovery     | Retry the original key and body after an uncertain response. A committed command returns its original result.                  |
+| Replenishment        | Inspect a trailing 30-day issue scenario, using available stock across all locations. Export its assumptions as CSV.           |
+| Reconciliation       | Compare cached positions with immutable postings, global movements and open transfer obligations. Export the complete journal. |
 
-## Architecture
+![A partially received transfer with quarantined units and an outstanding balance](docs/screenshots/transfer-partial.jpg)
 
-The browser uses plain JavaScript and CSS, a loopback Python HTTP server validates requests, and domain functions produce the reports or transactional writes. `portfolio/` is the retained internal Python package name; this repository serves only **Stockroom**. Its database contains only this app's tables. Shared validation, CSV helpers, and visual utilities have local copies, so changes can be released independently.
+![Quarantine disposition from the destination inventory](docs/screenshots/quarantine.jpg)
+
+![A stale count is rejected without replacing its entered values](docs/screenshots/conflict.jpg)
+
+![Journal and ledger reconciliation](docs/screenshots/journal.jpg)
+
+[Mobile inventory](docs/screenshots/mobile.jpg) · [Architecture and failure boundaries](docs/ARCHITECTURE.md) · [API contract](docs/API.md) · [Interview walkthrough](docs/INTERVIEW.md) · [Validation evidence](docs/VALIDATION.md)
+
+Screenshots show the running local application and fictional fixtures, not a real warehouse or employer system. The warehouse illustration and parcel drawings were made for this interface.
+
+## Job reference
+
+This rebuild was informed by Amazon's [Software Development Engineer — Supply Chain Optimization Tech, Inbound Systems](https://amazon.jobs/en-gb/jobs/10482782/software-development-engineer-supply-chain-optimization-tech-inbound-systems) posting in Toronto, verified live on **29 November 2026**. The official search result lists a **23 July 2026** posting date. Responsibilities include transactional inventory transfers, fault tolerance and end-to-end operation. Those responsibilities informed the custody model, failure drills and transfer workflow.
+
+It is an **experienced stretch reference**: 3+ years of non-internship development and 2+ years of design/architecture. This independent portfolio project does not claim Amazon affiliation, employer data, production traffic or distributed-service scale. [Exact source and mapping](docs/job-source.json).
 
 ## Verify
 
 ```sh
 python -m unittest discover -s tests -v
+python scripts/validate_warehouse.py
 python check_js.py
 node --test
 ```
 
-Node.js 22+ is used for frontend checks only. GitHub Actions tests Linux on Python 3.11–3.13 and Windows on Python 3.13.
+Node.js 22+ is needed only for JavaScript checks. CI runs Python 3.11–3.13 on Linux and Python 3.13 on Windows, including actual writer-process termination and recovery. [Retained recovery report](docs/validation/warehouse-recovery.json).
 
-## Scope
+## Boundaries
 
-Designed as a local portfolio/demo application. The standard-library server is not a production internet deployment. There is no multi-user authentication or tenant isolation.
+The application binds to loopback. Operator names are audit labels, not authentication. SQLite serializes writers; the HTTP server is a local demonstration, not a production internet service. Every warehouse command commits its postings, transfer state, cached balances and request receipt together. This provides **idempotent effects for retries with the same key**, not exactly-once message delivery.
 
-## Source provenance
+The tests cover process kills, not power loss or hardware durability. This is a unit-based model: no lots, serial numbers, expiry dates, currencies, carrier integration or shipment scheduling. Counts and losses depend on the operator's evidence. Quarantine disposition is per product/location, not individually traceable to a particular damaged unit. The UI lists the latest 300 transfers and 100 operations; exact-reference lookup and full journal CSV remain available for older records. Workspaces are limited to 100 locations and 100,000 ledger operations.
 
-Extracted from [Portfolio Lab](https://github.com/Michaelhoang8/portfolio-lab) at commit `ce14f2cf297c6dfbd5895b9138626b7e69530ec0`. The original repository retains the genuine development history. This repository begins with the standalone extraction; history has not been backdated. Runtime databases and credentials were not copied.
+## Existing data and history
+
+Existing product metadata, stock movements and idempotency receipts are retained. The first startup carries each product's original balance into the `MAIN` available bin once. Negative legacy balances stop migration for investigation. The original movement API now addresses available stock at `MAIN`; global CSV exports still include all external stock changes. [Migration details](docs/ARCHITECTURE.md#existing-databases).
+
+Originally extracted from [Portfolio Lab](https://github.com/Michaelhoang8/portfolio-lab) at commit `ce14f2cf297c6dfbd5895b9138626b7e69530ec0`. The repository retains its genuine development history; dates have not been backdated. No credentials or runtime databases are included.

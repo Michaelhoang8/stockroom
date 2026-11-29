@@ -23,8 +23,14 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: python -m unittest discover -s tests -v
+      - run: python scripts/validate_warehouse.py --output .runtime/warehouse-recovery.json
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node --test
       - run: python check_js.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recovery-${{ matrix.os }}-${{ matrix.python-version }}
+          path: .runtime/warehouse-recovery.json

@@ -13,7 +13,7 @@ class StandaloneTests(unittest.TestCase):
    database=str(Path(folder)/'app.db');initialize(database);initialize(database)
    with closing(connect(database)) as db:
     actual=sorted(row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'"))
-    self.assertEqual(actual,['movement_requests', 'movements', 'products'])
+    self.assertEqual(actual, sorted(['movement_requests', 'movements', 'products', 'stock_meta', 'stock_locations', 'stock_positions', 'stock_operations', 'stock_postings', 'stock_transfers', 'stock_requests']))
    server=ThreadingHTTPServer(('127.0.0.1',0),handler_for(database,api_key='standalone-test-key'))
    thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
    base=f'http://127.0.0.1:{server.server_port}'
