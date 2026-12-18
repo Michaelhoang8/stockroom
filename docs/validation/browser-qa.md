@@ -1,6 +1,6 @@
 # Running application checks — 29 November 2026
 
-These observations came from the actual local application on port 8892, using the isolated, explicitly fictional database created by `scripts/seed_demo.py`. Browser interactions and captures were performed through the computer-use browser tool. No employer inventory or carrier traffic was used.
+These observations came from the actual local application on port 8892, using the isolated, explicitly fictional database created by `scripts/seed_demo.py`. Browser interactions and captures were performed through the computer-use browser tool. No real inventory or carrier traffic was used.
 
 | Action | Observed state |
 | --- | --- |

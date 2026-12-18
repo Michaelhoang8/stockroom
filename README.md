@@ -45,15 +45,11 @@ The seed refuses to overwrite a database. Reuse that database to continue your w
 
 ![Journal and ledger reconciliation](docs/screenshots/journal.jpg)
 
-[Mobile inventory](docs/screenshots/mobile.jpg) · [Architecture and failure boundaries](docs/ARCHITECTURE.md) · [API contract](docs/API.md) · [Interview walkthrough](docs/INTERVIEW.md) · [Validation evidence](docs/VALIDATION.md)
+[Mobile inventory](docs/screenshots/mobile.jpg) · [Architecture and failure boundaries](docs/ARCHITECTURE.md) · [API contract](docs/API.md) · [Validation evidence](docs/VALIDATION.md)
 
-Screenshots show the running local application and fictional fixtures, not a real warehouse or employer system. The warehouse illustration and parcel drawings were made for this interface.
+Screenshots show the running local application and fictional fixtures, not a real warehouse or production system. The warehouse illustration and parcel drawings were made for this interface.
 
 ## Job reference
-
-This rebuild was informed by Amazon's [Software Development Engineer — Supply Chain Optimization Tech, Inbound Systems](https://amazon.jobs/en-gb/jobs/10482782/software-development-engineer-supply-chain-optimization-tech-inbound-systems) posting in Toronto, verified live on **29 November 2026**. The official search result lists a **23 July 2026** posting date. Responsibilities include transactional inventory transfers, fault tolerance and end-to-end operation. Those responsibilities informed the custody model, failure drills and transfer workflow.
-
-It is an **experienced stretch reference**: 3+ years of non-internship development and 2+ years of design/architecture. This independent portfolio project does not claim Amazon affiliation, employer data, production traffic or distributed-service scale. [Exact source and mapping](docs/job-source.json).
 
 ## Verify
 
