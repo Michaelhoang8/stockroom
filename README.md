@@ -49,8 +49,6 @@ The seed refuses to overwrite a database. Reuse that database to continue your w
 
 Screenshots show the running local application and fictional fixtures, not a real warehouse or production system. The warehouse illustration and parcel drawings were made for this interface.
 
-## Job reference
-
 ## Verify
 
 ```sh
