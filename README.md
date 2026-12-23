@@ -36,6 +36,7 @@ The seed refuses to overwrite a database. Reuse that database to continue your w
 | Request recovery     | Retry the original key and body after an uncertain response. A committed command returns its original result.                  |
 | Replenishment        | Inspect a trailing 30-day issue scenario, using available stock across all locations. Export its assumptions as CSV.           |
 | Reconciliation       | Compare cached positions with immutable postings, global movements and open transfer obligations. Export the complete journal. |
+| Inventory report     | Export an Excel workbook: missing parts, cycle-count variance, inventory accuracy and loss root causes, all as live formulas.  |
 
 ![A partially received transfer with quarantined units and an outstanding balance](docs/screenshots/transfer-partial.jpg)
 
@@ -48,6 +49,29 @@ The seed refuses to overwrite a database. Reuse that database to continue your w
 [Mobile inventory](docs/screenshots/mobile.jpg) · [Architecture and failure boundaries](docs/ARCHITECTURE.md) · [API contract](docs/API.md) · [Validation evidence](docs/VALIDATION.md)
 
 Screenshots show the running local application and fictional fixtures, not a real warehouse or production system. The warehouse illustration and parcel drawings were made for this interface.
+
+## Inventory control report (Excel)
+
+One command turns the ledger into a workbook a supervisor can open in Excel and keep working in:
+
+```sh
+pip install openpyxl
+python scripts/seed_demo.py --database .runtime/report.db --count-cycle
+python scripts/inventory_report.py --database .runtime/report.db --output inventory-report.xlsx
+```
+
+![Summary, cycle count and root cause sheets of the exported workbook](docs/screenshots/inventory-report.jpg)
+
+| Sheet               | What it answers                                                                                       |
+| ------------------- | ----------------------------------------------------------------------------------------------------- |
+| Summary             | Count accuracy by line, inventory accuracy by units, stockouts, transit losses and the top root cause. |
+| Missing parts       | Which items are below their reorder point across every site, net of stock already on the way.          |
+| Cycle counts        | System quantity vs counted quantity for every count, with variance, variance % and short/over flags.   |
+| Transfer exceptions | Shipped, received, damaged, missing and outstanding units per transfer, with the receiving notes.       |
+| Discrepancy log     | Every unit lost or found: count variances, transit damage, confirmed shortfalls and quarantine discards. |
+| Root causes         | Events and units per cause, and each cause's share of all affected units.                              |
+
+Totals, variances, accuracy rates and flags are formulas rather than pasted numbers, so correcting a count in the sheet updates the summary. The system quantity for each count is rebuilt from the immutable postings, not copied from a cache. The database is opened read-only. openpyxl is needed only for this export; the application itself has no third-party dependencies. [Sample workbook from the fictional demonstration](docs/inventory-report-demo.xlsx).
 
 ## Verify
 
