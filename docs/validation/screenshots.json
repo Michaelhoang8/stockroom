@@ -1,5 +1,5 @@
 {
-  "source": "Final dark-theme captures of the actual local Stockroom application via CUA. Fictional demonstration data; each image records its own workflow state.",
+  "source": "Final dark-theme captures of the actual local Stockroom application via a browser. Fictional demonstration data; each image records its own workflow state.",
   "time_semantics": "file_written_utc is the captured file modification time, not an inferred interaction timestamp.",
   "files": [
     {

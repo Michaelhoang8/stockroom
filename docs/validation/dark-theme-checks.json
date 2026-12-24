@@ -1,7 +1,7 @@
 {
   "executed_utc": "2026-11-29T20:18:58.809486+00:00",
   "passed": true,
-  "scope": "Dark theme and local Chivo/Chivo Mono fonts. Inventory, journal and transport algorithms unchanged. Existing fixture database retained. Actual browser capture is a separate root-agent task.",
+  "scope": "Dark theme and local Chivo/Chivo Mono fonts. Inventory, journal and transport algorithms unchanged. Existing fixture database retained. Actual browser capture is a separate task.",
   "checks": [
     {
       "command": [
@@ -66,5 +66,5 @@
     "portfolio/server.py": "cbfac51860377aad229c0c3e4126b20dac97d8e9fa458ffcb907b69e02853add",
     "tests/test_standalone.py": "cc65593d627e84469d0585d20de81605594dc4d23fbf1e3f299e487abd2997ca"
   },
-  "post_test_css_adjustment": "Mobile-only heading actions now wrap; Add location cannot shrink. Existing engine tests predate this CSS-only change; final CUA recapture verifies visible layout."
+  "post_test_css_adjustment": "Mobile-only heading actions now wrap; Add location cannot shrink. Existing engine tests predate this CSS-only change; final browser recapture verifies visible layout."
 }
