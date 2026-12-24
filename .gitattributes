@@ -13,3 +13,6 @@ docs/validation/** text eol=lf
 *.ttf -text
 portfolio/static/fonts/*OFL.txt -text -whitespace
 docs/validation/browser-dark-custody.csv -text -whitespace
+*.webp -text
+*.woff2 -text
+dispatch/page/*OFL.txt -text -whitespace

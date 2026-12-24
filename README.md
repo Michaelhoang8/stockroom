@@ -4,6 +4,28 @@ The interface uses a dark charcoal and orange palette with locally bundled Chivo
 
 Multi-location inventory transfers with reservations, partial receiving, quarantine, cycle counts and an append-only custody journal.
 
+It also answers the question that comes after "it has shipped": **when will the truck really get there?**
+
+## Trip planner: legal driving hours
+
+<p align="center"><img src="docs/screenshots/dispatch.webp" alt="A Calgary to Toronto trip: the map, the arrival time and the driver's log, first within the rules and then without rest" width="100%"></p>
+
+A map says how long a drive is. The law says how long a driver may drive. **Download the repo and open [`dispatch/index.html`](dispatch/index.html) in a browser.** Nothing to install. Choose a trip across Canada, add stops, and get the earliest arrival that breaks no rules, with the driver's log for each day.
+
+- **Real rules.** Canada's Hours of Service Regulations: 13 hours of driving, 14 hours of work, a 16-hour shift, 10 hours off a day and 70 hours a week.
+- **Real roads.** 42 cities joined by the highways of the public-domain Natural Earth map. Stops are put in the shortest order.
+- **Leaving an hour later can cost six more.** Calgary to Toronto with a stop in Regina takes 56.5 hours if you leave at 10:00 and 62.5 if you leave at 11:00.
+- **See the violations.** One button removes the rest breaks and marks every hour that breaks a rule, and which one.
+
+<details>
+<summary>How it is checked, and its limits</summary>
+
+- On 150 random trips, an exhaustive search that shares no code with the planner found no legal trip that finishes sooner.
+- Six well-known distances agree with road signs to within 5%, and the stop order is compared with every possible order.
+- `node --test tests/dispatch.test.mjs` runs these. `python dispatch/build.py` rebuilds the page.
+- It covers one driver south of 60° north on cycle 1. Split sleeper berths, team drivers, ferries, border crossings and oil-field exemptions are left out. Loading and each stop count as one hour. It is a planning aid, not legal advice.
+</details>
+
 ![Inventory at the main warehouse, with available and reserved stock](docs/screenshots/inventory.jpg)
 
 ## Use it

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Legal by when?</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23005c3f'/%3E%3Cpath d='M8 24V8m8 16v-3m0-4v-3m0-3V8m8 16V8' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<style>/*FONT*/
+:root{--sign:#005c3f;--dark:#00432e;--white:#fff;--mint:#bfe3d3;--gold:#ffcd38;--stop:#ff8f7a;--paper:#f6f7f2;--ink:#14241d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sign);color:var(--white);font:400 18px/1.45 Overpass,"Segoe UI",sans-serif}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{border:5px solid #fff;border-radius:26px;margin:14px;padding:34px clamp(18px,3.4vw,54px) 60px}
+h1{font-weight:800;font-size:clamp(38px,5.4vw,84px);line-height:.98;letter-spacing:-.02em;margin:0;max-width:16ch}
+.lead{max-width:60ch;margin:14px 0 0;color:var(--mint)}
+.top{display:grid;grid-template-columns:minmax(330px,410px) 1fr;gap:26px 50px;margin-top:30px}
+.form{display:grid;gap:14px;align-content:start}
+.form label{display:grid;gap:4px}
+.pair{display:flex;justify-content:space-between;gap:10px}
+.pair output{font-weight:700}
+select{background:var(--dark);border:2px solid #ffffff55;border-radius:8px;padding:9px 10px;width:100%}
+input[type=range]{width:100%;accent-color:var(--gold);height:26px;margin:0}
+#stops{display:flex;flex-wrap:wrap;gap:8px}
+#stops button{background:#fff;color:var(--sign);border:0;border-radius:99px;padding:5px 14px 3px;font-weight:700;cursor:pointer}
+.answer{border-top:3px solid #fff;padding-top:16px;margin-top:6px}
+#when{font-weight:800;font-size:44px;line-height:1.02;letter-spacing:-.015em}
+.answer p{margin:6px 0 0;color:var(--mint)}
+#map{width:100%;height:auto;display:block}
+#map text{fill:#fff;font-weight:700;font-size:19px}
+.log{background:var(--paper);color:var(--ink);border-radius:12px;padding:24px 28px 22px;margin-top:34px}
+.log h2{color:var(--ink);font-size:27px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.head button{background:var(--ink);color:#fff;border:0;border-radius:8px;padding:10px 16px 8px;font-weight:700;cursor:pointer}
+.head button[aria-pressed=true]{background:#b3271a}
+h2{font-weight:800;font-size:clamp(28px,3vw,42px);line-height:1.05;letter-spacing:-.015em;margin:0}
+#days{overflow-x:auto}
+#days svg{width:100%;min-width:760px;height:auto;display:block;margin-top:14px}
+#days text{font-size:14px;fill:var(--ink)}
+#bad{margin:14px 0 0;padding-left:20px;color:#9b1c10}
+.leave{display:grid;grid-template-columns:1fr 1.5fr;gap:50px;margin-top:60px;align-items:center}
+.leave p{color:var(--mint);max-width:52ch}
+#hours{width:100%;height:auto}#hours text{fill:var(--mint);font-size:15px}
+.fine{font-size:15px;color:var(--mint);margin-top:60px;max-width:95ch}
+.fine a{color:#fff}
+@media(max-width:900px){main{margin:6px;padding:24px 16px 40px;border-width:4px;border-radius:18px}.top,.leave{grid-template-columns:1fr}.log{padding:18px 14px;margin-inline:-6px}#map text{font-size:34px}#when{font-size:36px}#hours text{font-size:24px}}
+</style>
+</head>
+<body>
+<main>
+<h1>When will the truck really get there?</h1>
+<p class="lead">A map says how long the drive is. The law says how long the driver may drive. Pick a trip across Canada to get the earliest arrival that breaks no rules, and the driver's log for every day.</p>
+<div class="top">
+  <div class="form">
+    <label>From<select id="from"></select></label>
+    <label>To<select id="to"></select></label>
+    <label>Stops on the way<select id="add"><option value="">Add a city</option></select></label>
+    <div id="stops"></div>
+    <label><span class="pair">Leave at <output id="leavev"></output></span><input id="leave" type="range" min="0" max="23.5" step="0.5" value="8"></label>
+    <label><span class="pair">Hours already worked this week <output id="usedv"></output></span><input id="used" type="range" min="0" max="69" step="1" value="0"></label>
+    <label><span class="pair">Average speed <output id="speedv"></output></span><input id="speed" type="range" min="70" max="105" step="5" value="90"></label>
+    <div class="answer" role="status"><div id="when"></div><p id="facts"></p></div>
+  </div>
+  <svg id="map" role="img" aria-label="Map of the route on Canada's highways"></svg>
+</div>
+<section class="log"><div class="head"><h2 id="logh"></h2><button id="skip" aria-pressed="false">Try it without stopping to rest</button></div><div id="days"></div><ul id="bad"></ul></section>
+<section class="leave"><div><h2 id="leaveh"></h2><p id="leavep"></p></div><svg id="hours" viewBox="0 0 720 330" role="img" aria-label="Trip length by the hour you leave"></svg></section>
+<p class="fine">Rules: <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2005-313/">Commercial Vehicle Drivers Hours of Service Regulations</a>, south of 60° north, cycle 1, for one driver without a split sleeper berth, ferries or oil-field exemptions. Loading, each stop and unloading take one hour each. Times stay in the driver's home time zone, as logs do. A day runs midnight to midnight. This is a planning aid, not legal advice. Roads and cities: Natural Earth, public domain; distances are usually within 5% of the road signs.</p>
+</main>
+<script type="module">/*SCRIPT*/</script>
+</body>
+</html>
