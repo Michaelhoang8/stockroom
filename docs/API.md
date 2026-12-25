@@ -1,6 +1,6 @@
 # Local API
 
-Start `python run.py`. JSON writes need `Content-Type: application/json` and `X-Portfolio-Client: browser`. Browser clients also send the current `/api/warehouse/state` `workspace_id` as `X-Workspace-ID`; a different database UUID conflicts. This optional header fences client workspace selection, not identity.
+Start `python run.py`. JSON writes need `Content-Type: application/json` and `X-Stockroom-Client: browser`. Browser clients also send the current `/api/warehouse/state` `workspace_id` as `X-Workspace-ID`; a different database UUID conflicts. This optional header fences client workspace selection, not identity.
 
 ## Warehouse commands
 

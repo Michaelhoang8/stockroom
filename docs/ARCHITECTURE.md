@@ -1,6 +1,6 @@
 # Custody ledger
 
-The browser presents a saved read snapshot. Commands run through the loopback HTTP adapter into a single SQLite database. `BEGIN IMMEDIATE` obtains the writer lock **before** checking a balance or expected version. A second writer waits, then evaluates the updated state; two reservations cannot both spend the same available units.
+The page shows the stock as it was last read. Commands run through the loopback HTTP adapter into a single SQLite database. `BEGIN IMMEDIATE` obtains the writer lock **before** checking a balance or expected version. A second writer waits, then evaluates the updated state; two reservations cannot both spend the same available units.
 
 ## One command, one commit
 

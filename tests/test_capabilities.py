@@ -6,9 +6,9 @@ import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
-from portfolio import capabilities as c, data_apps as d, services
-from portfolio.db import initialize, connect, SCHEMA
-from portfolio.validation import ValidationError, NotFoundError
+from stockroom import capabilities as c, data_apps as d, services
+from stockroom.db import initialize, connect, SCHEMA
+from stockroom.validation import ValidationError, NotFoundError
 
 class PersistentCapabilities(unittest.TestCase):
 

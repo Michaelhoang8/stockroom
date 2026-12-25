@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stop posting air</title>
+<style>
+@font-face{font-family:Tape;src:url(data:font/woff2;base64,@@TAPE@@);font-weight:900;font-style:italic}
+@font-face{font-family:Text;src:url(data:font/woff2;base64,@@TEXT@@);font-weight:400}
+@font-face{font-family:Text;src:url(data:font/woff2;base64,@@BOLD@@);font-weight:700}
+:root{--ink:#16130f;--tape:#e2231a;--kraft:#cc9d5f;--mint:#c9f0d6;--pink:#ffd0dc;--side:max(20px,calc(50vw - 610px))}
+*{box-sizing:border-box}
+html{overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font:400 19px/1.5 Text,sans-serif;overflow-x:clip}
+h1,h2{font-family:Tape,sans-serif;font-weight:900;font-style:italic;line-height:.95;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(50px,11.6vw,172px);white-space:nowrap}
+h2{font-size:clamp(40px,5vw,68px)}
+p{margin:0 0 .8em;max-width:62ch}
+b{font-weight:700}
+button,input,textarea{font:700 18px/1.2 Text;color:inherit}
+button{border:0;background:var(--ink);color:#fff;padding:13px 22px;cursor:pointer;transition:background .15s}
+button:hover:not(:disabled){background:#4b4238}
+button:disabled{opacity:.4;cursor:default}
+button.red{background:var(--tape)}button.red:hover:not(:disabled){background:#b81811}
+button.plain{background:none;color:inherit;text-decoration:underline;text-underline-offset:4px;padding:10px 4px}button.plain:hover{color:#b81811;background:none}
+:focus-visible{outline:4px solid #2f5bea;outline-offset:3px}
+input[type=number]{width:3.3em;border:2px solid var(--ink);background:#fff;padding:6px 4px;text-align:center;-moz-appearance:textfield;appearance:textfield}
+input::-webkit-inner-spin-button{appearance:none}
+input[type=range]{accent-color:var(--tape);width:100%;height:32px}
+.tape{background:var(--tape);color:#fff;transform:rotate(-2.2deg);margin:34px -20px 0;padding:14px var(--side) 8px;text-align:center;clip-path:polygon(0 0,100% 0,99.4% 10%,100% 22%,99.3% 34%,100% 48%,99.4% 60%,100% 74%,99.3% 88%,100% 100%,0 100%,.6% 90%,0 78%,.7% 64%,0 52%,.6% 38%,0 26%,.7% 12%)}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 60px;align-items:center;padding:20px var(--side) 0}
+canvas{display:block;width:100%;height:560px;touch-action:pan-y;cursor:grab}
+canvas:active{cursor:grabbing}
+.hero label{display:block;font-weight:700;font-size:22px;margin-top:22px}
+.hero label output{float:right}
+.air{font-size:23px;line-height:1.35}
+.air b{font:italic 900 74px/1 Tape;display:block;color:var(--tape)}
+.under{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:18px}
+.what{min-height:3em}
+.shelf{padding:30px var(--side) 26px}
+.shelf h2{margin-bottom:8px}
+.rack{display:flex;flex-wrap:wrap;gap:34px 0;align-items:flex-end;margin-top:22px}
+.rack figure{margin:0;flex:1 1 auto;display:grid;justify-items:center;gap:0}
+.rack figure>div.stand{width:100%;display:grid;justify-items:center;border-bottom:12px solid #3f4a57;padding:0 14px}
+.rack figcaption{text-align:center;padding:10px 8px 0;line-height:1.25}
+.rack .dims{display:flex;gap:4px;align-items:center;justify-content:center;margin-bottom:4px}
+.rack .here[hidden]{display:inline;visibility:hidden}.rack .here{color:var(--tape);font-weight:700}
+.rack figure.on .stand{border-color:var(--tape)}
+.rack input{font-size:16px;width:2.7em;padding:5px 2px}
+.say{font-weight:700;min-height:1.6em;margin-top:18px}
+section{padding:80px var(--side)}
+.mint{background:var(--mint)}.pink{background:var(--pink)}.kraft{background:var(--kraft)}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px 60px;align-items:center;margin-top:26px}
+.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.chart{width:100%;height:auto;display:block}.chart text{font:700 17px Text;fill:var(--ink)}
+.chart rect{cursor:pointer}
+.things{border-spacing:0 8px;margin:0 0 6px}.things th{text-align:left;font-weight:400;padding-right:10px}.things td{padding-right:10px}
+.things i{display:block;width:30px;height:30px;border:2px solid var(--ink)}
+.things button{padding:8px 12px}
+ol{padding-left:1.4em;margin:14px 0}ol li{margin-bottom:.45em}ol li.now{font-weight:700}
+.walk{display:flex;gap:10px;align-items:center;justify-content:center}
+textarea{width:100%;height:300px;border:2px solid var(--ink);padding:14px;font:400 18px/1.5 Text;background:#fff;resize:vertical;tab-size:6}
+table.out{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.out td,.out th{text-align:left;padding:9px 10px 7px 0;border-bottom:2px solid var(--ink)}
+details{margin-top:20px;max-width:72ch}summary{font-weight:700;cursor:pointer;font-size:21px}details p{margin-top:.8em}
+@media(max-width:900px){.hero,.two{grid-template-columns:minmax(0,1fr)}canvas{height:400px}section{padding-block:56px}.air b{font-size:60px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="tape"><h1>Stop posting air</h1></div>
+<div class="hero">
+<canvas id="hero" role="img" aria-label=""></canvas>
+<div>
+<p class="air" id="air" aria-live="polite"></p>
+<label for="many">Box sizes on the shelf <output id="manyo"></output></label>
+<input id="many" type="range" min="1" max="12" value="5">
+<p class="what" id="what"></p>
+<div class="under"><button class="red" id="next">Pack another</button></div>
+</div>
+</div>
+</header>
+<div class="shelf">
+<h2>The shelf</h2>
+<p>These sizes came from <b id="count"></b> real parcels. Think you can do better? Change them.</p>
+<div class="rack" id="rack"></div>
+<p class="say" id="say" role="status"></p>
+<button class="plain" id="back" hidden>Put the computer’s sizes back</button>
+</div>
+<section class="mint">
+<h2>How many sizes is enough?</h2>
+<div class="two"><svg class="chart" id="chart" viewBox="0 0 800 430" role="group" aria-label="Air posted, by how many box sizes there are"></svg>
+<div id="charttext"></div></div>
+</section>
+<section>
+<h2>Pack yours</h2>
+<div class="two">
+<div><canvas id="yours" role="img" aria-label=""></canvas><div class="walk"><button id="prev">Back a step</button><button id="on">Next step</button></div></div>
+<div>
+<p>What’s going in? Sizes in centimetres.</p>
+<table class="things"><thead><tr><th></th><th>Long</th><th>Wide</th><th>High</th><th>How many</th><th></th></tr></thead><tbody id="things"></tbody></table>
+<button id="add">Add something</button>
+<p class="say" id="fit" role="status"></p>
+<ol id="steps"></ol>
+</div>
+</div>
+</section>
+<section class="pink">
+<h2>Find sizes for what you send</h2>
+<p>One thing on each line: long, wide, high, and how many you send if it’s more than one. Pasting from a spreadsheet works. It stays on your computer.</p>
+<div class="two even">
+<div><textarea id="list" spellcheck="false" aria-label="What you send"></textarea></div>
+<div><label for="want" style="font-weight:700">Box sizes <output id="wanto" style="float:right"></output></label><input id="want" type="range" min="1" max="8" value="3"><div class="under"><button class="red" id="find">Find the best sizes</button></div><div id="found" role="status" style="margin-top:22px"></div></div>
+</div>
+</section>
+<section class="kraft">
+<h2>Where this gets used</h2>
+<p>Couriers charge for how big a parcel is when it’s light for its size, so posting air costs money. Warehouses that pack thousands of orders a day use this to pick the box for the packer and to decide which boxes to buy. The same sums load pallets, vans and shipping containers.</p>
+<details><summary>Good to know</summary>
+<p>The orders are from Olist, a Brazilian online shop that put 100,000 of them out for anyone to use. Everything one person bought from one seller at once counts as a parcel. The sizes are of each thing already wrapped, in whole centimetres.</p>
+<p id="big"></p>
+<p>Things are only put side by side or on top of each other, in blocks. That’s how people pack, and it means there are always steps to follow. Checked against every other way of packing two or three small things, it never missed one that would fit.</p>
+<p>It turns things any way round and doesn’t know what’s fragile or has to stay upright. It doesn’t weigh anything either. If something needs padding, add it to the size.</p>
+<p>The box sizes come from trying one after another and keeping what helps. Up to three sizes, that was checked against every possible size, and it found the best. Past that nobody has checked, but starting from three different places gives the same answer or very nearly.</p>
+<p>Font: Kanit, OFL.</p>
+</details>
+</section>
+<script>
+const SHELVES = @@SHELVES@@;
+const PARCELS = '@@PARCELS@@';
+@@CODE@@
+</script>
+</body>
+</html>

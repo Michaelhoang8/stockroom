@@ -12,7 +12,7 @@ from contextlib import closing
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from portfolio import inventory_report
+from stockroom import inventory_report
 
 
 def main(argv=None):

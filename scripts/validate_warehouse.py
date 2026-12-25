@@ -24,8 +24,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from portfolio import services, warehouse as w
-from portfolio.db import connect, initialize
+from stockroom import services, warehouse as w
+from stockroom.db import connect, initialize
 
 
 def payload(key, **fields):
@@ -300,10 +300,10 @@ def validate(output):
             (ROOT / name).read_bytes().replace(b"\r\n", b"\n")
         ).hexdigest()
         for name in [
-            "portfolio/warehouse.py",
-            "portfolio/db.py",
-            "portfolio/services.py",
-            "portfolio/server.py",
+            "stockroom/warehouse.py",
+            "stockroom/db.py",
+            "stockroom/services.py",
+            "stockroom/server.py",
             "scripts/validate_warehouse.py",
         ]
     }
@@ -318,7 +318,7 @@ if __name__ == "__main__":
     parser.add_argument("--worker", choices=["before_commit", "after_commit"])
     parser.add_argument("--database")
     parser.add_argument(
-        "--output", type=Path, default=ROOT / "docs/validation/warehouse-recovery.json"
+        "--output", type=Path, default=ROOT / ".runtime/warehouse-recovery.json"
     )
     args = parser.parse_args()
     worker(args.database, args.worker) if args.worker else validate(args.output)

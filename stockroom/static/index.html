@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Stockroom</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/rest_transport.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a href="#workspace" class="skip">Skip to the stock</a>
+    <header>
+      <div class="tape"><h1>Stockroom</h1></div>
+      <div class="top">
+        <nav aria-label="Stockroom">
+          <button class="nav active" data-view="inventory" aria-current="page">
+            What’s here</button
+          ><button class="nav" data-view="transfers">
+            On the move <span id="open-count">0</span></button
+          ><button class="nav" data-view="journal">What happened</button>
+        </nav>
+        <nav aria-label="Other tools">
+          <a href="/boxes">Stop posting air</a
+          ><a href="/trips">Will the driver make it?</a>
+        </nav>
+      </div>
+    </header>
+    <div id="pending-banner" class="pending-banner" hidden>
+      <span
+        >The last thing you saved didn’t get an answer. It may or may not have
+        gone through.</span
+      ><button id="review-pending">Sort it out</button>
+    </div>
+    <main id="workspace" tabindex="-1">
+      <div class="workspace-bar">
+        <div>
+          <h2 id="page-title">What’s here</h2>
+          <p id="view-description">What you have, place by place</p>
+          <p id="workspace-kind"></p>
+        </div>
+        <label class="location-picker"
+          >Place<select id="location" aria-label="Place">
+            <option value="MAIN">MAIN, Main warehouse</option>
+          </select></label
+        >
+        <div class="actions">
+          <button id="new-transfer" class="primary">Move something</button
+          ><button id="add-product" class="quiet">New item</button
+          ><button id="add-location" class="quiet">New place</button
+          ><button id="refresh" class="text-button">Reload</button>
+        </div>
+      </div>
+      <section id="inventory-view" aria-label="What’s here">
+        <div class="filter-row">
+          <label class="search"
+            >Find<input
+              id="item-search"
+              type="search"
+              placeholder="Name or code"
+              autocomplete="off" /></label
+          ><label class="check-filter"
+            ><input type="checkbox" id="attention-only" /> Only what needs
+            looking at</label
+          ><span class="table-caption" id="item-count"></span>
+        </div>
+        <div class="table-scroll">
+          <table class="inventory-table">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Free to use</th>
+                <th scope="col">Set aside</th>
+                <th scope="col">On the way</th>
+                <th scope="col">Damaged</th>
+                <th scope="col"><span class="sr-only">Open</span></th>
+              </tr>
+            </thead>
+            <tbody id="inventory-body"></tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          Things on the way belong to the place that sent them until someone
+          checks them in.
+        </p>
+      </section>
+      <section id="transfers-view" hidden aria-label="On the move">
+        <div class="filter-row">
+          <label class="search"
+            >Find<input
+              id="transfer-search"
+              type="search"
+              placeholder="Number or item"
+              autocomplete="off" /></label
+          ><label class="inline-select"
+            >Show<select id="transfer-status">
+              <option value="open">Not finished</option>
+              <option value="all">All of them</option>
+              <option value="exceptions">Something went wrong</option>
+            </select></label
+          ><span class="table-caption" id="transfer-count"></span>
+        </div>
+        <div id="transfer-list"></div>
+        <p class="table-note" id="transfer-note"></p>
+        <form id="find-reference" class="reference-search">
+          <label
+            >Open an old one by its number<input
+              name="reference"
+              required
+              maxlength="80"
+              placeholder="TR-2601" /></label
+          ><button class="quiet">Open</button
+          ><span id="reference-error" role="status"></span>
+        </form>
+      </section>
+      <section id="journal-view" hidden aria-label="What happened">
+        <div class="filter-row">
+          <p id="journal-count"></p>
+          <a class="quiet" href="/api/warehouse/journal.csv" download
+            >Save it all as a CSV</a
+          ><button class="quiet" id="audit">Check it adds up</button>
+        </div>
+        <div id="audit-result" role="status"></div>
+        <div id="journal-list"></div>
+        <p class="table-note">
+          Nothing here can be changed or deleted. Names are whatever was typed
+          in, nobody signs in.
+        </p>
+      </section>
+      <div id="load-error" class="error-box" role="alert" hidden></div>
+      <footer>
+        <span id="last-loaded">Loading</span
+        ><a href="/api/movements.csv" download
+          >Save the stock changes as a CSV</a
+        >
+      </footer>
+    </main>
+    <dialog id="drawer" aria-labelledby="drawer-title">
+      <div class="drawer-head">
+        <span id="drawer-kicker"></span
+        ><button id="close-drawer" class="close-button">Close</button>
+      </div>
+      <div id="drawer-content"></div>
+    </dialog>
+    <div id="toast" class="toast" role="status" hidden></div>
+  </body>
+</html>

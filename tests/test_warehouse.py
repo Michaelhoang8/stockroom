@@ -14,10 +14,10 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from portfolio import capabilities, services, warehouse as w
-from portfolio.db import SCHEMA, connect, initialize
-from portfolio.server import handler_for
-from portfolio.validation import ConflictError, ValidationError
+from stockroom import capabilities, services, warehouse as w
+from stockroom.db import SCHEMA, connect, initialize
+from stockroom.server import handler_for
+from stockroom.validation import ConflictError, ValidationError
 
 
 class WarehouseFixture(unittest.TestCase):
@@ -402,7 +402,7 @@ class HttpCase(WarehouseFixture):
         def request(path, body=None, extra=None):
             headers = {
                 "Content-Type": "application/json",
-                "X-Portfolio-Client": "browser",
+                "X-Stockroom-Client": "browser",
                 **(extra or {}),
             }
             raw = (

@@ -1,4 +1,4 @@
-"""Create a fresh, explicitly fictional warehouse demonstration. Never overwrite."""
+"""Fill a new stockroom with made-up stock, to try things out on. Never overwrites one."""
 
 import argparse
 import sys
@@ -6,8 +6,8 @@ from contextlib import closing
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from portfolio import services, warehouse as w
-from portfolio.db import connect, initialize
+from stockroom import services, warehouse as w
+from stockroom.db import connect, initialize
 
 
 def seed(path, count_cycle=False):
@@ -30,8 +30,8 @@ def seed(path, count_cycle=False):
                 {
                     "request_key": f"fixture-{counter}",
                     "reference": f"FIX-{counter:04d}",
-                    "actor": "Fixture operator",
-                    "reason": "Fictional warehouse demonstration",
+                    "actor": "Demo",
+                    "reason": "Weekly top-up",
                     **fields,
                 },
                 identity,
@@ -60,7 +60,7 @@ def seed(path, count_cycle=False):
                 product_id=pid,
                 location="MAIN",
                 quantity=quantity,
-                reason="Fictional opening receipt",
+                reason="What we started with",
             )
 
         def transfer(pid, quantity, destination, reference):
@@ -82,7 +82,7 @@ def seed(path, count_cycle=False):
             good=32,
             damaged=4,
             reference="RCV-2601",
-            reason="Partial fixture delivery; four crushed boxes isolated",
+            reason="First pallet; four boxes crushed",
         )
         transfer(ids[2], 60, "NORTH", "TR-2602")
         row = transfer(ids[1], 24, "EAST", "TR-2603")
@@ -102,14 +102,14 @@ def seed(path, count_cycle=False):
             row["id"],
             expected_version=3,
             reference="VAR-2604",
-            reason="Two fixture mailers confirmed missing after carrier check",
+            reason="Driver checked, two never turned up",
         )
         command(
             "issue",
             product_id=ids[6],
             location="MAIN",
             quantity=14,
-            reason="Fictional packing line issue",
+            reason="Used on the packing bench",
         )
         command(
             "count",
@@ -117,7 +117,7 @@ def seed(path, count_cycle=False):
             location="MAIN",
             observed=21,
             expected_version=w.position(db, ids[4], "MAIN")["version"],
-            reason="Fictional available-bin recount",
+            reason="Counted again",
         )
         if count_cycle:
             count_round(db, command, ids)
@@ -125,21 +125,21 @@ def seed(path, count_cycle=False):
         if not result["passed"]:
             raise RuntimeError(result)
         print(
-            f"Created fictional demo: {path}. {result['postings_checked']} reconciled postings."
+            f"Made {path}, with {result['postings_checked']} stock changes that add up."
         )
 
 
 def count_round(db, command, ids):
-    """A fictional end-of-week cycle count across all three sites, plus one discard."""
+    """A made-up end-of-week cycle count across all three sites, plus one discard."""
     plan = [
-        (0, "MAIN", 0, "Fictional recount; bin matched"),
-        (2, "MAIN", -3, "Fictional recount; three rolls short of the system"),
-        (3, "MAIN", 0, "Fictional recount; bin matched"),
-        (5, "MAIN", -2, "Fictional recount; two rolls short of the system"),
-        (6, "MAIN", 1, "Fictional recount; one roll found in the returns cage"),
-        (7, "MAIN", 0, "Fictional recount; bin matched"),
-        (0, "EAST", 0, "Fictional recount; bin matched"),
-        (3, "NORTH", -1, "Fictional recount; one mailer short of the system"),
+        (0, "MAIN", 0, "Weekly count, all there"),
+        (2, "MAIN", -3, "Weekly count, three rolls short"),
+        (3, "MAIN", 0, "Weekly count, all there"),
+        (5, "MAIN", -2, "Weekly count, two rolls short"),
+        (6, "MAIN", 1, "Weekly count, one roll found with the returns"),
+        (7, "MAIN", 0, "Weekly count, all there"),
+        (0, "EAST", 0, "Weekly count, all there"),
+        (3, "NORTH", -1, "Weekly count, one short"),
     ]
     for index, location, variance, reason in plan:
         bin_ = w.position(db, ids[index], location)
@@ -157,7 +157,7 @@ def count_round(db, command, ids):
         location="EAST",
         quantity=2,
         disposition="DISCARD",
-        reason="Fictional disposal of two crushed boxes",
+        reason="Two crushed boxes thrown out",
     )
 
 
@@ -167,7 +167,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--count-cycle",
         action="store_true",
-        help="Also post a fictional cycle-count round (used for the inventory report demo)",
+        help="Also add a round of stock counts (used for the inventory report demo)",
     )
     args = parser.parse_args()
     seed(args.database, args.count_cycle)

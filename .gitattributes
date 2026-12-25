@@ -4,15 +4,10 @@
 *.css text eol=lf
 *.html text eol=lf
 *.md text eol=lf
-docs/validation/** text eol=lf
 *.png -text
 *.jpg -text
 *.webm -text
 *.mp4 -text
-
-*.ttf -text
-portfolio/static/fonts/*OFL.txt -text -whitespace
-docs/validation/browser-dark-custody.csv -text -whitespace
 *.webp -text
 *.woff2 -text
-dispatch/page/*OFL.txt -text -whitespace
+*OFL.txt -text -whitespace

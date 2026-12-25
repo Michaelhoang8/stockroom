@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const vm=require('node:vm');
 const fs=require('node:fs');
 const path=require('node:path');
-const source=fs.readFileSync(path.join(__dirname,'../portfolio/static/rest_transport.js'),'utf8');
+const source=fs.readFileSync(path.join(__dirname,'../stockroom/static/rest_transport.js'),'utf8');
 function harness(fetch) {
   const timers=new Map();
   const module={exports:{}};

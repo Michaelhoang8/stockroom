@@ -10,8 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from portfolio import inventory_report as report
-from portfolio.db import connect
+from stockroom import inventory_report as report
+from stockroom.db import connect
 import seed_demo
 
 HAS_OPENPYXL = importlib.util.find_spec("openpyxl") is not None
@@ -78,7 +78,7 @@ class InventoryReport(unittest.TestCase):
     @unittest.skipUnless(HAS_OPENPYXL, "openpyxl is optional")
     def test_empty_workspace_still_builds(self):
         from openpyxl import load_workbook
-        from portfolio.db import initialize
+        from stockroom.db import initialize
 
         path = Path(self.folder.name) / "empty.db"
         initialize(path)
